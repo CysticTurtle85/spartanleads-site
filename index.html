@@ -133,6 +133,7 @@
       </div>
     </div>
     <p class="center not-sure">Not sure yet? <a href="#free-list">Get the free list of 20 named prospects first</a> and decide after.</p>
+    <p class="center not-sure">Covering several towns or more than one trade? <a href="#free-list" data-plan="Custom quote">Ask for a quote</a>.</p>
     <ul class="promises">
       <li>If a lead doesn't meet the definition below, tell me within 7 days and I'll replace it or refund it.</li>
       <li>I only work with one firm per trade in each town, so a competitor can't get the same leads.</li>
@@ -217,6 +218,7 @@
           <option>Free list of 20 named prospects</option>
           <option>Flat monthly (£600 a month)</option>
           <option>Pay per lead (£300 a month plus £60 a lead)</option>
+          <option>Custom quote (several towns or trades)</option>
         </select>
       </label>
       <label>Your name<input name="name" autocomplete="name" required></label>
@@ -285,7 +287,8 @@ form.addEventListener('submit', function (e) {
       var p = document.createElement('p');
       p.className = 'sent';
       p.textContent = 'Thanks, ' + f.get('name') + '. ' + (form.plan.selectedIndex
-        ? 'I\'ll be in touch within a working day to set up your ' + f.get('plan').split(' (')[0].toLowerCase() + ' plan.'
+        ? (f.get('plan').indexOf('Custom') === 0 ? 'I\'ll be in touch within a working day with a quote.'
+          : 'I\'ll be in touch within a working day to set up your ' + f.get('plan').split(' (')[0].toLowerCase() + ' plan.')
         : 'Your request is with me. I\'ll email your 20 prospects within 2 working days.');
       form.replaceChildren(p);
     })
