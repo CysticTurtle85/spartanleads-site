@@ -111,16 +111,17 @@
         <h3>Flat monthly</h3>
         <p class="price">£600 <small>a month</small></p>
         <p>One price, however many leads come in.</p>
-        <a class="btn light" href="#free-list">Start with the free list</a>
+        <a class="btn light" href="#free-list" data-plan="Flat monthly">Choose flat monthly</a>
       </div>
       <div class="plan">
         <h3>Pay per lead</h3>
         <p class="price">£300 <small>a month</small></p>
         <p>Plus £60 per qualified lead, or £120 per site visit or meeting that happens. Invoiced weekly.</p>
         <p class="example">Example: 8 qualified leads in a month = £300 + £480 = £780.</p>
-        <a class="btn" href="#free-list">Start with the free list</a>
+        <a class="btn" href="#free-list" data-plan="Pay per lead">Choose pay per lead</a>
       </div>
     </div>
+    <p class="center not-sure">Not sure yet? <a href="#free-list">Get the free list of 20 buyers first</a> and decide after.</p>
     <ul class="promises">
       <li>If a lead doesn't meet the definition below, tell me within 7 days and I'll replace it or refund it.</li>
       <li>I only work with one firm per trade in each town, so a competitor can't get the same leads.</li>
@@ -194,12 +195,20 @@
 <section id="free-list" class="contact">
   <div class="wrap split">
     <div>
-      <h2>Get 20 buyers near you, free</h2>
-      <p>Tell me your trade and the town you cover. Within 2 working days I'll send you 20 named commercial buyers near you who use your kind of service. It's free, so you can judge the work before paying anything.</p>
+      <h2>Get started</h2>
+      <p>Most firms start with the free list: 20 named commercial buyers near you who use your kind of service, sent within 2 working days, so you can judge the work before paying anything.</p>
+      <p>If you already know which plan you want, choose it in the form and I'll be in touch within a working day to set it up.</p>
       <p class="direct">Rather just email? <a href="mailto:jayden@spartanleads.co.uk">jayden@spartanleads.co.uk</a></p>
       <p class="phone">Or call or text <a href="tel:+447369241488">07369 241488</a></p>
     </div>
     <form class="free-form" method="post" novalidate>
+      <label class="wide">What would you like?
+        <select name="plan">
+          <option>Free list of 20 buyers</option>
+          <option>Flat monthly (£600 a month)</option>
+          <option>Pay per lead (£300 a month plus £60 a lead)</option>
+        </select>
+      </label>
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Company<input name="company" autocomplete="organization" required></label>
       <label>Trade
@@ -219,7 +228,7 @@
       <label class="wide">Anything else? (optional)<textarea name="message" rows="3" placeholder="The kind of buyers you want, areas to avoid, questions"></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Send me my free list</button>
-      <p class="form-note" role="status">Goes straight to me. I reply within 2 working days.</p>
+      <p class="form-note" role="status">Goes straight to me.</p>
     </form>
   </div>
 </section>
@@ -235,6 +244,17 @@
 var form = document.querySelector('.free-form'), note = form.querySelector('.form-note'),
     other = form.querySelector('.other'), otherInput = other.querySelector('input');
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwngEClshTmluNpycKPeN2nCDWj_HRHQa_fJ5ISKstpH8b9mGC1A9BsTkPurPSP7Sajqw/exec'; // Google Apps Script web app (Jayden's Google account) that emails each request to him
+
+var btnText = form.querySelector('button');
+document.querySelectorAll('[data-plan]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    form.plan.value = [].find.call(form.plan.options, function (o) { return o.text.indexOf(a.dataset.plan) === 0; }).text;
+    form.plan.dispatchEvent(new Event('change'));
+  });
+});
+form.plan.addEventListener('change', function () {
+  btnText.textContent = this.selectedIndex ? 'Send' : 'Send me my free list';
+});
 
 form.trade.addEventListener('change', function () {
   other.hidden = this.value !== 'Something else';
@@ -252,14 +272,16 @@ form.addEventListener('submit', function (e) {
       if (!j.ok) throw new Error('rejected');
       var p = document.createElement('p');
       p.className = 'sent';
-      p.textContent = 'Thanks, ' + f.get('name') + '. Your request is with me. I\'ll email your 20 buyers within 2 working days.';
+      p.textContent = 'Thanks, ' + f.get('name') + '. ' + (form.plan.selectedIndex
+        ? 'I\'ll be in touch within a working day to set up your ' + f.get('plan').split(' (')[0].toLowerCase() + ' plan.'
+        : 'Your request is with me. I\'ll email your 20 buyers within 2 working days.');
       form.replaceChildren(p);
     })
     .catch(function () {
       // fallback: open the visitor's email app with the details filled in
       var lines = [];
       f.forEach(function (v, k) { if (v && k !== 'website') lines.push(k + ': ' + v); });
-      note.innerHTML = 'That didn\'t send. <a href="mailto:jayden@spartanleads.co.uk?subject=' + encodeURIComponent('Free buyer list: ' + (f.get('trade_other') || f.get('trade')) + ', ' + f.get('town')) + '&body=' + encodeURIComponent(lines.join('\n')) + '">Email it to me instead</a>.';
+      note.innerHTML = 'That didn\'t send. <a href="mailto:jayden@spartanleads.co.uk?subject=' + encodeURIComponent((form.plan.selectedIndex ? 'New client: ' + f.get('plan') : 'Free buyer list') + ': ' + (f.get('trade_other') || f.get('trade')) + ', ' + f.get('town')) + '&body=' + encodeURIComponent(lines.join('\n')) + '">Email it to me instead</a>.';
       btn.disabled = false;
     });
 });

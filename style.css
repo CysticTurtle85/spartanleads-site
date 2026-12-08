@@ -274,3 +274,4 @@ footer a { color: #cfd6dc; }
   .steps { grid-template-columns: 1fr; }
   .clause > div, .plan { padding: 26px 22px; }
 }
+.not-sure { margin: 28px 0 0; color: var(--ink-2); }
