@@ -98,7 +98,7 @@ nav a:not(.btn):hover { color: var(--ink); text-decoration: underline; }
 }
 .hero .ticket figcaption { padding-left: 168px; min-height: 76px; }
 .polaroid img { width: 100%; height: auto; display: block; }
-.polaroid figcaption { font-size: 0.82rem; line-height: 1.35; color: var(--ink-2); margin-top: 8px; }
+.polaroid figcaption { font-size: 0.82rem; line-height: 1.35; color: var(--ink-2); margin-top: 8px; text-align: center; }
 
 /* facts strip */
 .facts { padding: 0; background: var(--ink); color: var(--paper); }
