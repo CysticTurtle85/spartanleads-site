@@ -246,9 +246,11 @@ var form = document.querySelector('.free-form'), note = form.querySelector('.for
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwngEClshTmluNpycKPeN2nCDWj_HRHQa_fJ5ISKstpH8b9mGC1A9BsTkPurPSP7Sajqw/exec'; // Google Apps Script web app (Jayden's Google account) that emails each request to him
 
 var btnText = form.querySelector('button');
-document.querySelectorAll('[data-plan]').forEach(function (a) {
+// every link to the form sets the plan: price cards carry data-plan, the rest mean the free list
+document.querySelectorAll('a[href="#free-list"]').forEach(function (a) {
   a.addEventListener('click', function () {
-    form.plan.value = [].find.call(form.plan.options, function (o) { return o.text.indexOf(a.dataset.plan) === 0; }).text;
+    var plan = a.dataset.plan || 'Free list';
+    form.plan.value = [].find.call(form.plan.options, function (o) { return o.text.indexOf(plan) === 0; }).text;
     form.plan.dispatchEvent(new Event('change'));
   });
 });

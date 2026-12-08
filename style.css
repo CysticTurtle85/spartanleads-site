@@ -274,4 +274,5 @@ footer a { color: #cfd6dc; }
   .steps { grid-template-columns: 1fr; }
   .clause > div, .plan { padding: 26px 22px; }
 }
-.not-sure { margin: 28px 0 0; color: var(--ink-2); }
+.not-sure { margin: 32px 0 48px; color: var(--ink-2); }
+.free-form option { font-family: system-ui, "Segoe UI", sans-serif; font-weight: 400; } /* the native list ignores the variable font weight */
