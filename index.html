@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spartan Leads | Commercial customers for fire safety, air con and electrical firms in the South West</title>
-<meta name="description" content="I find care homes, offices, schools and landlords near you that have to buy your service, email them in your firm's name, and send you the ones who ask for a price. Free list of 20 buyers to start.">
+<meta name="description" content="I find care homes, offices, schools and landlords near you that have to buy your service, email them in your firm's name, and send you the ones who ask for a price. Free list of 20 named prospects to start.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spartan Leads">
 <meta property="og:url" content="https://spartanleads.co.uk/">
 <meta property="og:title" content="Spartan Leads: commercial customers for fire safety, air con and electrical firms">
-<meta property="og:description" content="I find care homes, offices, schools and landlords near you that have to buy your service, and send you the ones who ask for a price. Free list of 20 buyers to start.">
+<meta property="og:description" content="I find care homes, offices, schools and landlords near you that have to buy your service, and send you the ones who ask for a price. Free list of 20 named prospects to start.">
 <meta property="og:image" content="https://spartanleads.co.uk/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">Questions</a>
-      <a class="btn small" href="#free-list">Free buyer list</a>
+      <a class="btn small" href="#free-list">Free prospect list</a>
     </nav>
   </div>
 </header>
@@ -44,7 +44,7 @@
       <h1>Commercial customers for fire safety, air con and electrical firms</h1>
       <p class="lead">I find care homes, offices, schools and landlords near you that need their fire alarms, air con or wiring serviced, email them in your firm's name, and pass you the ones who want a quote. Based in Somerset, working across the South West.</p>
       <div class="actions">
-        <a class="btn" href="#free-list">Get 20 free buyers near you</a>
+        <a class="btn" href="#free-list">Get 20 named prospects free</a>
         <a class="mailto" href="mailto:jayden@spartanleads.co.uk">or email jayden@spartanleads.co.uk</a>
       </div>
     </div>
@@ -71,7 +71,7 @@
 
 <section class="facts" aria-label="The short version">
   <div class="wrap facts-row">
-    <p><b>20</b>named buyers near you, free, within 2 working days</p>
+    <p><b>20</b>named prospects near you, free, within 2 working days</p>
     <p><b>1</b>firm per trade per town, so leads are never shared</p>
     <p><b>£600</b>a month flat, or £300 plus a fee per lead</p>
     <p><b>7 days</b>to report a bad lead for a replacement or refund</p>
@@ -132,7 +132,7 @@
         <a class="btn" href="#free-list" data-plan="Pay per lead">Choose pay per lead</a>
       </div>
     </div>
-    <p class="center not-sure">Not sure yet? <a href="#free-list">Get the free list of 20 buyers first</a> and decide after.</p>
+    <p class="center not-sure">Not sure yet? <a href="#free-list">Get the free list of 20 named prospects first</a> and decide after.</p>
     <ul class="promises">
       <li>If a lead doesn't meet the definition below, tell me within 7 days and I'll replace it or refund it.</li>
       <li>I only work with one firm per trade in each town, so a competitor can't get the same leads.</li>
@@ -206,7 +206,7 @@
   <div class="wrap split">
     <div>
       <h2>Get started</h2>
-      <p>Most firms start with the free list: 20 named commercial buyers near you who use your kind of service, sent within 2 working days, so you can judge the work before paying anything.</p>
+      <p>Most firms start with the free list: 20 named prospects near you: businesses that have to buy your kind of service, with the person who decides, sent within 2 working days, so you can judge the work before paying anything.</p>
       <p>If you already know which plan you want, choose it in the form and I'll be in touch within a working day to set it up.</p>
       <p class="direct">Rather just email? <a href="mailto:jayden@spartanleads.co.uk">jayden@spartanleads.co.uk</a></p>
       <p class="phone">Or call or text <a href="tel:+447369241488">07369 241488</a></p>
@@ -214,7 +214,7 @@
     <form class="free-form" method="post" novalidate>
       <label class="wide">What would you like?
         <select name="plan">
-          <option>Free list of 20 buyers</option>
+          <option>Free list of 20 named prospects</option>
           <option>Flat monthly (£600 a month)</option>
           <option>Pay per lead (£300 a month plus £60 a lead)</option>
         </select>
@@ -286,14 +286,14 @@ form.addEventListener('submit', function (e) {
       p.className = 'sent';
       p.textContent = 'Thanks, ' + f.get('name') + '. ' + (form.plan.selectedIndex
         ? 'I\'ll be in touch within a working day to set up your ' + f.get('plan').split(' (')[0].toLowerCase() + ' plan.'
-        : 'Your request is with me. I\'ll email your 20 buyers within 2 working days.');
+        : 'Your request is with me. I\'ll email your 20 prospects within 2 working days.');
       form.replaceChildren(p);
     })
     .catch(function () {
       // fallback: open the visitor's email app with the details filled in
       var lines = [];
       f.forEach(function (v, k) { if (v && k !== 'website') lines.push(k + ': ' + v); });
-      note.innerHTML = 'That didn\'t send. <a href="mailto:jayden@spartanleads.co.uk?subject=' + encodeURIComponent((form.plan.selectedIndex ? 'New client: ' + f.get('plan') : 'Free buyer list') + ': ' + (f.get('trade_other') || f.get('trade')) + ', ' + f.get('town')) + '&body=' + encodeURIComponent(lines.join('\n')) + '">Email it to me instead</a>.';
+      note.innerHTML = 'That didn\'t send. <a href="mailto:jayden@spartanleads.co.uk?subject=' + encodeURIComponent((form.plan.selectedIndex ? 'New client: ' + f.get('plan') : 'Free prospect list') + ': ' + (f.get('trade_other') || f.get('trade')) + ', ' + f.get('town')) + '&body=' + encodeURIComponent(lines.join('\n')) + '">Email it to me instead</a>.';
       btn.disabled = false;
     });
 });
