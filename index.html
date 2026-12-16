@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -279,7 +279,7 @@ form.addEventListener('submit', function (e) {
   e.preventDefault();
   if (!form.reportValidity()) return;
   var f = new FormData(form), btn = form.querySelector('button');
-  btn.disabled = true; note.textContent = 'Sending…';
+  btn.disabled = true; btn.setAttribute('aria-busy', 'true'); note.textContent = 'Sending…';
   fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(f) })
     .then(function (r) { return r.json(); })
     .then(function (j) {
@@ -297,7 +297,7 @@ form.addEventListener('submit', function (e) {
       var lines = [];
       f.forEach(function (v, k) { if (v && k !== 'website') lines.push(k + ': ' + v); });
       note.innerHTML = 'That didn\'t send. <a href="mailto:jayden@spartanleads.co.uk?subject=' + encodeURIComponent((form.plan.selectedIndex ? 'New client: ' + f.get('plan') : 'Free prospect list') + ': ' + (f.get('trade_other') || f.get('trade')) + ', ' + f.get('town')) + '&body=' + encodeURIComponent(lines.join('\n')) + '">Email it to me instead</a>.';
-      btn.disabled = false;
+      btn.disabled = false; btn.removeAttribute('aria-busy');
     });
 });
 </script>
