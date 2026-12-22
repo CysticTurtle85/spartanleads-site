@@ -47,7 +47,8 @@ body {
 }
 
 ::selection { background: var(--ink); color: var(--page); }
-:focus-visible { outline: 3px solid var(--bronze); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 3px solid var(--bronze-dk); outline-offset: 3px; border-radius: 2px; }
+.direct a:focus-visible, .phone a:focus-visible, .plan.main .btn:focus-visible, footer a:focus-visible { outline-color: var(--bronze); } /* on navy */
 
 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--bronze-dk); }
@@ -103,7 +104,8 @@ nav a:not(.btn):hover { color: var(--ink); text-decoration: underline; }
 .lead { font-size: var(--t-lg); line-height: 1.55; color: var(--ink-2); max-width: 30em; margin: var(--s8) 0 var(--s8); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s6); }
 .mailto { color: var(--ink-2); font-size: var(--t-sm); }
-.hero-visual { position: relative; padding: 0 0 72px var(--s10); }
+.mailto, .phone a, footer a { display: inline-block; padding: var(--s2) 0; } /* tall enough to tap */
+.hero-visual { position: relative; padding: 0 0 140px var(--s10); } /* room for the photo below the last row of the lead */
 .polaroid {
   position: absolute; left: 0; bottom: 0; margin: 0; width: 176px;
   background: var(--card); padding: var(--s3) var(--s3) var(--s3); border: 1px solid var(--edge);
@@ -223,8 +225,8 @@ details p { color: var(--ink-2); margin: 0 0 var(--s5); max-width: 40em; }
 .free-form { background: var(--card); color: var(--ink); border-radius: var(--r); padding: var(--s8); display: grid; gap: var(--s4); }
 .free-form label { display: grid; gap: var(--s2); font-weight: 600; font-size: var(--t-sm); }
 .free-form input, .free-form select, .free-form textarea {
-  font: inherit; font-weight: 400; color: var(--ink); background: var(--card); min-height: var(--control);
-  border: 1px solid var(--edge-2); border-radius: var(--r-sm); padding: var(--s3); width: 100%;
+  font: inherit; font-size: 16px; /* under 16px iPhones zoom in */ font-weight: 400; color: var(--ink); background: var(--card); min-height: var(--control);
+  border: 1px solid #857f6e; border-radius: var(--r-sm); padding: var(--s3); width: 100%;
 }
 .free-form input:focus, .free-form select:focus, .free-form textarea:focus { border-color: var(--ink); outline: 3px solid rgba(196, 138, 74, .45); outline-offset: 0; }
 .free-form .btn { justify-self: start; margin-top: var(--s2); }
@@ -235,9 +237,14 @@ details p { color: var(--ink-2); margin: 0 0 var(--s5); max-width: 40em; }
 .free-form .sent::before { content: "Sent. "; font-weight: 700; color: var(--ok); }
 .form-note { margin: 0; font-size: var(--t-xs); color: var(--muted) !important; }
 .form-note a { color: var(--ink) !important; }
+.contact .ticket { color: var(--ink); }
+@media (min-width: 881px) {
+  .contact .split { grid-template-rows: auto 1fr; row-gap: var(--s8); }
+  .contact .free-form { grid-column: 2; grid-row: 1 / span 2; }
+}
 
 footer { padding: var(--s8) 0 var(--s10); font-size: var(--t-xs); color: var(--on-navy-dim); background: var(--navy); border-top: 1px solid var(--navy-line); }
-footer .wrap { display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
+footer .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
 footer a { color: var(--on-navy); }
 
 /* privacy notice */
@@ -266,7 +273,7 @@ footer a { color: var(--on-navy); }
   .hero { padding: var(--s10) 0 var(--s16); }
   .lead { margin: var(--s5) 0 var(--s6); }
   .hero-grid, .split, .about, .clause, .plans { grid-template-columns: 1fr; gap: var(--s10); }
-  .hero-visual { padding: 0 0 56px 0; }
+  .hero-visual { padding: 0 0 80px 0; }
   .polaroid { width: 132px; left: auto; right: var(--s2); }
   .hero .ticket figcaption { padding-left: var(--s6); padding-right: 150px; }
   .facts p { padding: var(--s6) var(--s4); }
