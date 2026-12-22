@@ -214,7 +214,7 @@
       <p class="direct">Rather just email? <a href="mailto:jayden@spartanleads.co.uk">jayden@spartanleads.co.uk</a></p>
       <p class="phone">Or call or text <a href="tel:+447369241488">07369 241488</a></p>
     </div>
-    <form class="free-form" method="post" action="https://script.google.com/macros/s/AKfycbwngEClshTmluNpycKPeN2nCDWj_HRHQa_fJ5ISKstpH8b9mGC1A9BsTkPurPSP7Sajqw/exec">
+    <form class="free-form" method="post" action="https://script.google.com/macros/s/AKfycbwG47uNTFHWyBwsz_3RrhJHmRCAOicVyClVUuuPsFa64JNcTK5XpmvwR-fPGfedG45now/exec">
       <label class="wide">What would you like?
         <select name="plan">
           <option>Free list of 20 named prospects</option>
@@ -268,7 +268,7 @@
 <script>
 var form = document.querySelector('.free-form'), note = form.querySelector('.form-note'),
     other = form.querySelector('.other'), otherInput = other.querySelector('input');
-var ENDPOINT = form.action; // Google Apps Script web app (Jayden's Google account) that emails each request to him
+var ENDPOINT = form.action; // Google Apps Script web app (jayden@spartanleads.co.uk's account) that emails each request to him
 
 // Christmas: nobody works 24 Dec to 3 Jan, so the promises on the page change until 4 Jan, then this does nothing
 var off = Date.now() < Date.parse('2027-01-04T00:00Z');
