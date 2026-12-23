@@ -72,7 +72,7 @@
 
 <section class="facts" aria-label="The short version">
   <div class="wrap facts-row">
-    <p><b>20</b>named prospects near you, free, <span data-xmas="by Wednesday 6 January (I'm off 24 December to 3 January)">within 2 working days</span></p>
+    <p><b>20</b>named prospects near you, free, within 2 working days</p>
     <p><b>1</b>firm per trade per town, so leads are never shared</p>
     <p><b>£600</b>a month flat, or £300 plus a fee per lead</p>
     <p><b>7 days</b>to report a bad lead and have it replaced</p>
@@ -209,8 +209,8 @@
   <div class="wrap split">
     <div>
       <h2>Get started</h2>
-      <p>Start with the free list: 20 businesses near you that need your kind of service, with the person to ask for at each, sent <span data-xmas="by Wednesday 6 January (I'm off 24 December to 3 January)">within 2 working days</span>. You can judge the work before paying anything.</p>
-      <p>If you already know which plan you want, choose it in the form and I'll be in touch <span data-xmas="on Monday 4 January">within a working day</span> to set it up.</p>
+      <p>Start with the free list: 20 businesses near you that need your kind of service, with the person to ask for at each, sent within 2 working days. You can judge the work before paying anything.</p>
+      <p>If you already know which plan you want, choose it in the form and I'll be in touch within a working day to set it up.</p>
       <p class="direct">Rather just email? <a href="mailto:jayden@spartanleads.co.uk">jayden@spartanleads.co.uk</a></p>
       <p class="phone">Or call or text <a href="tel:+447369241488">07369 241488</a></p>
     </div>
@@ -241,7 +241,7 @@
       <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
       <label class="wide">Anything else? (optional)<textarea name="message" rows="3" placeholder="The kind of buyers you want, areas to avoid, questions"></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <noscript><p class="form-note">Scripts are off in your browser. If you don't see a reply after you press send, email me instead. I'm off from 24 December to 3 January, so anything sent then gets its answer from 4 January.</p></noscript>
+      <noscript><p class="form-note">Scripts are off in your browser. If you don't see a reply after you press send, email me instead.</p></noscript>
       <button class="btn" type="submit">Send me my free list</button>
       <p class="form-note" role="status"></p>
     </form>
@@ -269,11 +269,6 @@
 var form = document.querySelector('.free-form'), note = form.querySelector('.form-note'),
     other = form.querySelector('.other'), otherInput = other.querySelector('input');
 var ENDPOINT = form.action; // Google Apps Script web app (jayden@spartanleads.co.uk's account) that emails each request to him
-
-// Christmas: nobody works 24 Dec to 3 Jan, so the promises on the page change until 4 Jan, then this does nothing
-var off = Date.now() < Date.parse('2027-01-04T00:00Z');
-if (off) document.querySelectorAll('[data-xmas]').forEach(function (e) { e.textContent = e.dataset.xmas; });
-var soon = off ? 'on Monday 4 January' : 'within a working day', listBy = off ? 'by Wednesday 6 January' : 'within 2 working days';
 
 var btnText = form.querySelector('button');
 // every link to the form sets the plan: price cards carry data-plan, the rest mean the free list
@@ -305,9 +300,9 @@ form.addEventListener('submit', function (e) {
       var p = document.createElement('p');
       p.className = 'sent';
       p.textContent = 'Thanks, ' + f.get('name') + '. ' + (form.plan.selectedIndex
-        ? (f.get('plan').indexOf('Custom') === 0 ? 'I\'ll be in touch ' + soon + ' with a quote.'
-          : 'I\'ll be in touch ' + soon + ' to set up your ' + f.get('plan').split(' (')[0].toLowerCase() + ' plan.')
-        : 'Your request is with me. I\'ll email your 20 prospects ' + listBy + '.');
+        ? (f.get('plan').indexOf('Custom') === 0 ? 'I\'ll be in touch within a working day with a quote.'
+          : 'I\'ll be in touch within a working day to set up your ' + f.get('plan').split(' (')[0].toLowerCase() + ' plan.')
+        : 'Your request is with me. I\'ll email your 20 prospects within 2 working days.');
       p.tabIndex = -1;
       form.replaceChildren(p);
       p.focus(); // the status line goes with the form, so a screen reader hears the thanks from here
