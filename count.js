@@ -1,6 +1,5 @@
 /* Counts visits, and where people stop, so the page can be made better. No cookies, no visitor ID, nothing anyone types:
-   each thing below is added to a daily total. Shared by Spartan Leads, the video tours site and NoFace Engine; the
-   master copy is LeadGen/site-count/count.js, so change it there and copy it out.
+   each thing below is added to a daily total.
    ?me=1 once on a device stops counting it (?me=0 undoes it); a [data-count-off] button does the same for a visitor. */
 (function () {
   var me = document.currentScript, have = {}, sent = {}, human = false, field = '', page = location.pathname.replace(/(index)?(\.html)?$/, '').replace(/^\//, '') || 'home';
