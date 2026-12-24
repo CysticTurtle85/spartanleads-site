@@ -19,7 +19,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
+<script src="count.js?v=1" data-site="spartan" data-to="https://script.google.com/macros/s/AKfycbxm_C9TmXxXqD6EtUSQIINY2MALYKzem5iovVjBdVF9ugoUb7SJWxtlXsR7Nf552J2xlQ/exec" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -265,6 +266,7 @@
 <footer>
   <div class="wrap">
     <span>Spartan Leads is a trading name of Jayden Henry, sole trader, 26 Plover Road, Milborne Port, DT9 5DA.</span>
+    <span>This site counts visits, without cookies or names. <button type="button" data-count-off>Don't count mine</button></span>
     <span><a href="privacy.html">Privacy notice</a></span>
   </div>
 </footer>
@@ -306,11 +308,13 @@ form.addEventListener('submit', function (e) {
         ? (f.get('plan').indexOf('Custom') === 0 ? 'I\'ll be in touch within a working day with a quote.'
           : 'I\'ll be in touch within a working day to set up your ' + f.get('plan').split(' (')[0].toLowerCase() + ' plan.')
         : 'Your request is with me. I\'ll email your 20 prospects within 2 working days.');
+      if (window.count) count('sent');
       p.tabIndex = -1;
       form.replaceChildren(p);
       p.focus(); // the status line goes with the form, so a screen reader hears the thanks from here
     })
     .catch(function () {
+      if (window.count) count('form failed to send');
       // fallback: open the visitor's email app with the details filled in
       var lines = [];
       f.forEach(function (v, k) { if (v && k !== 'website') lines.push(k + ': ' + v); });
