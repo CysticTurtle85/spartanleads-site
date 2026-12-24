@@ -86,7 +86,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]'), b = e.target.closest('[data-count]');
     if (b) return add(b.dataset.count);
-    if (e.target.closest('[data-why] a, [data-why] button')) return;
+    if (e.target.closest('[data-why]')) return;
     if (!a) {
       if (!e.target.closest('button, summary, input, select, textarea, label, video, dialog, [role=button]')) add('nothing: ' + place(e.target));
       return;
