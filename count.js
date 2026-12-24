@@ -85,7 +85,7 @@
     var s = e.target.open && e.target.querySelector('summary');
     if (s) add('asked: ' + s.textContent.trim().slice(0, 80));
   }, true);
-  document.addEventListener('play', function (e) { var c = e.target.closest('[id]'); add('played a video'); add('played: ' + (c ? c.id : 'video')); }, true);
+  document.addEventListener('play', function (e) { if (e.target.autoplay) return; var c = e.target.closest('[id]'); add('played a video'); add('played: ' + (c ? c.id : 'video')); }, true);
   document.addEventListener('input', function (e) { if (e.target.form && e.target.name) { field = e.target.name; add('form started'); } }, true);
   document.addEventListener('invalid', function (e) { if (e.target.name) add('form error: ' + e.target.name); }, true);
   addEventListener('error', function (e) { if (e.filename && e.filename.indexOf(location.origin) === 0) add('page error: ' + String(e.message).slice(0, 60)); });
