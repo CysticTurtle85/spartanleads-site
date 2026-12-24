@@ -259,6 +259,11 @@ footer a { color: var(--on-navy); }
 .not-sure { margin: var(--s8) 0 var(--s12); color: var(--ink-2); }
 .free-form option { font-family: system-ui, "Segoe UI", sans-serif; font-weight: 400; } /* the native list ignores the variable font weight */
 
+.why { margin: var(--s8) auto var(--s12); max-width: 40em; }
+.why p { margin: 0 0 var(--s3); color: var(--ink-2); }
+.why button, .why a { font: inherit; font-size: var(--t-sm); display: inline-flex; align-items: center; min-height: 44px; margin: var(--s1); padding: 0 var(--s4); border: 1px solid var(--edge-2); border-radius: var(--r); background: var(--card); color: var(--ink); text-decoration: none; cursor: pointer; }
+.why button:hover, .why a:hover { background: var(--bronze-bg); }
+
 /* tablet */
 @media (max-width: 1020px) {
   .steps { grid-template-columns: 1fr 1fr; gap: var(--s10) var(--s8); }

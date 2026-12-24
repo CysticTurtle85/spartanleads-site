@@ -19,8 +19,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
-<script src="count.js?v=2" data-site="spartan" data-to="https://script.google.com/macros/s/AKfycbxm_C9TmXxXqD6EtUSQIINY2MALYKzem5iovVjBdVF9ugoUb7SJWxtlXsR7Nf552J2xlQ/exec" defer></script>
+<link rel="stylesheet" href="style.css?v=11">
+<script src="count.js?v=3" data-site="spartan" data-to="https://script.google.com/macros/s/AKfycbxm_C9TmXxXqD6EtUSQIINY2MALYKzem5iovVjBdVF9ugoUb7SJWxtlXsR7Nf552J2xlQ/exec" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -136,6 +136,13 @@
     </div>
     <p class="center not-sure">Not sure yet? <a href="#free-list">Get the free list of 20 prospects first</a> and decide after.</p>
     <p class="center not-sure">Want more than one town to yourself, or have more than one trade? <a href="#free-list" data-plan="Custom quote">Ask for a quote</a>.</p>
+    <div class="why center" data-why hidden>
+      <p>Not ready? What's stopping you?</p>
+      <button type="button">The price</button>
+      <button type="button">Not sure it works</button>
+      <a href="#free-list" data-plan="A question">I have a question</a>
+      <button type="button">Just looking</button>
+    </div>
     <ul class="promises">
       <li>If a lead doesn't meet the definition below, tell me within 7 days. On pay per lead I take it off, refund it or replace it, whichever you choose. On flat monthly I look for another to replace it.</li>
       <li>Pick one town that's yours alone: I won't email buyers there for another firm in your trade. I email buyers further out too, and your leads never go to anyone else.</li>
@@ -225,6 +232,7 @@
           <option>Flat monthly (£600 a month)</option>
           <option>Pay per lead (£300 a month plus £60 a lead)</option>
           <option>Custom quote (several towns or trades)</option>
+        <option>A question</option>
         </select>
       </label>
       <label>Your name<input name="name" autocomplete="name" required></label>
@@ -285,6 +293,8 @@ document.querySelectorAll('a[href="#free-list"]').forEach(function (a) {
   });
 });
 form.plan.addEventListener('change', function () {
+  var ask = form.message.required = this.value === 'A question';
+  form.message.labels[0].firstChild.data = ask ? 'Your question' : 'Anything else? (optional)';
   btnText.textContent = this.selectedIndex ? 'Send' : 'Send me my free list';
 });
 
@@ -305,7 +315,8 @@ form.addEventListener('submit', function (e) {
       var p = document.createElement('p');
       p.className = 'sent';
       p.textContent = 'Thanks, ' + f.get('name') + '. ' + (form.plan.selectedIndex
-        ? (f.get('plan').indexOf('Custom') === 0 ? 'I\'ll be in touch within a working day with a quote.'
+        ? (f.get('plan') === 'A question' ? 'I\'ll answer within a working day.'
+          : f.get('plan').indexOf('Custom') === 0 ? 'I\'ll be in touch within a working day with a quote.'
           : 'I\'ll be in touch within a working day to set up your ' + f.get('plan').split(' (')[0].toLowerCase() + ' plan.')
         : 'Your request is with me. I\'ll email your 20 prospects within 2 working days.');
       if (window.count) count('sent');
@@ -314,7 +325,7 @@ form.addEventListener('submit', function (e) {
       p.focus(); // the status line goes with the form, so a screen reader hears the thanks from here
     })
     .catch(function () {
-      if (window.count) count('form failed to send');
+      if (window.count) count('page error: the form did not send');
       // fallback: open the visitor's email app with the details filled in
       var lines = [];
       f.forEach(function (v, k) { if (v && k !== 'website') lines.push(k + ': ' + v); });
